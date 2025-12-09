@@ -1,0 +1,316 @@
+/* projects.css */
+
+/* ===== Alap oldal ===== */
+.projects-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* a footer mindig alul */
+  align-items: center;
+  padding: 0px 0px;
+  color: #fefbff;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #000303 url('../hero.png') no-repeat center top;
+  background-size: auto;
+}
+
+.projects-main {
+  flex: 1; /* a main tölti ki a rendelkezésre álló helyet */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== TOGGLE CSÚSZKA ===== */
+.toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.toggle-btn {
+  position: relative;
+  padding: 10px 28px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+  border-radius: 2px;
+  overflow: visible;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn::before,
+.toggle-btn::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.toggle-btn::before { top: -6px; left: -6px; }
+.toggle-btn::after { bottom: -6px; right: -6px; }
+
+.projects-page.dev-active .toggle-btn.active {
+  background: linear-gradient(135deg, #17091f, #f8e3ff);
+  color: #fff;
+}
+
+.toggle-btn.active {
+  background: linear-gradient(135deg, #c498f3, rgba(61, 0, 141, 0.911));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+.toggle-btn:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ===== PANEL ===== */
+.panels{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+  width: 100%;
+  max-width: 1200px;
+  padding-bottom: 20px;
+  padding: 40px;
+  /* eltávolítva a max-height és overflow, így a panel nő a tartalommal */
+}
+
+.blurred {
+  filter: blur(6px);
+  opacity: 0.4;
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* ===== PROJEKTEK ===== */
+.project-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.05);
+  transition: transform 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+}
+
+.project-item:hover {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.08);
+}
+
+.project-image {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.project-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.project-description {
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tech-tag {
+  background: rgba(255,255,255,0.15);
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background-color: #0a0a0a00;
+  color: white;
+  font-size: 26px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.1);
+}
+
+
+
+/* ===== MOBIL RESPONSZÍV ===== */
+@media (max-width: 720px) {
+
+  /* Grid egymás alá */
+  .panels {
+    grid-template-columns: 1fr !important;
+    gap: 16px;       /* kisebb rés a sorok között */
+    padding: 10px;   /* kevésbé kitolja a kártyákat */
+    justify-items: center; /* középre igazítja a kártyákat */
+  }
+
+  /* Projekt kártya mobilon */
+  .project-item {
+    width: 100%;       /* max szélesség a grid cellában */
+    max-width: 350px;  /* ne legyen túl széles */
+    padding: 12px 10px;
+  }
+
+  .project-image {
+    height: 140px;     /* kisebb kép */
+  }
+
+  .project-title {
+    font-size: 18px;
+  }
+
+  .project-description {
+    font-size: 14px;
+  }
+
+  .lightbox-content {
+    position: relative;  
+    flex-direction: column !important;  /* kép felül, szöveg alatta */
+    gap: 20px;
+    width: 90%;
+    max-height: 90vh;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .lightbox-image {
+    max-width: 100% !important;
+    max-height: 40vh !important;  /* kép felső részben */
+    border-radius: 12px;
+  }
+
+  .lightbox-text {
+    max-width: 100% !important;
+    text-align: center;  /* opcionális */
+  }
+
+  .lightbox-title {
+    font-size: 22px;
+  }
+
+  .lightbox-description {
+    font-size: 15px;
+  }
+
+  .lightbox-tech .tech-tag {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}
+
+
+
+/* ===== LIGHTBOX ===== */
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.lightbox-content {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  max-width: 90%;
+  max-height: 90%;
+  background: linear-gradient(rgba(29,0,44,0.95), rgba(22,9,29,0.95));
+  border-radius: 16px;
+  padding: 30px;
+  overflow: auto;
+}
+
+.lightbox-image {
+  max-width: 50%;
+  max-height: 80vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.lightbox-text {
+  max-width: 45%;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.lightbox-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.lightbox-description {
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.lightbox-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lightbox-tech .tech-tag {
+  background: rgba(255,255,255,0.15);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.cta {
+  width: 100%;
+  /* padding: 40px; ha kell */
+  box-sizing: border-box;
+}

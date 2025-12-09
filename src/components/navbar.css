@@ -1,0 +1,185 @@
+/* Navbar alapbeállítás */
+.navbar {
+    display: flex;
+    justify-content: center; /* menüpontok középre */
+    align-items: center;
+    padding: 0 20px;
+    background-color: #000303;
+    position: relative; /* szükséges a logó abszolút pozicionálásához */
+    height: 180px; /* navbar magasság a logóhoz igazítva */
+
+}
+
+/* Menüpont lista */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    font-family: 'Alucra';
+    cursor: pointer;
+}
+
+.nav-item.active img {
+   filter: drop-shadow(0 0 4px rgb(175, 105, 255));
+
+    
+}
+
+.nav-item:hover img {
+    filter: drop-shadow(0 0 4px rgb(175, 105, 255));
+}
+
+
+/* Menü ikonok */
+.nav-item img {
+    width: 130px;  /* Home/Other képek mérete */
+    height: 90px;
+}
+
+/* Kis ikonok, ha vannak */
+.nav-icon {
+    width: 45px;
+    height: 45px;
+    pointer-events: none; /* hover animációhoz */
+}
+
+/* Linkek stílusa */
+.nav-links a {
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 60px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Hover hatás a linkeken */
+.nav-item a:hover {
+    color: wheat;
+    
+}
+
+/* Jobb oldali logó */
+.logo {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    
+}
+
+.logo img {
+    height: 150px; /* logó magasság */
+    width: 150px;
+    cursor: pointer;
+}
+
+/* Betűtípus import */
+@font-face {
+    font-family: 'Alucra';
+    src: url('../assets/fonts/Castlefavor.ttf') format('truetype');
+}
+
+
+.mute-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 10;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.mute-icon {
+  width: 120px;     /* ikon méret */
+  height: 120px;    /* ikon méret */
+  object-fit: contain;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  opacity: 0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet nézet (<= 1024px) */
+@media (max-width: 1024px) {
+    .navbar {
+        height: 140px;
+        padding: 0 15px;
+    }
+
+    .nav-links {
+        gap: 25px;
+    }
+
+    .nav-item img {
+        width: 100px;
+        height: 70px;
+    }
+
+    .logo img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Mobil nézet (<= 768px) - logó jobbra marad, menü középen */
+@media (max-width: 768px) {
+    .navbar {
+        height: 120px;
+        padding: 0 10px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-item img {
+        width: 75px;
+        height: 55px;
+    }
+
+    .logo {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-40%);
+    }
+
+    .logo img {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+/* Kis mobilok (<= 480px) – minden egy sorban marad */
+@media (max-width: 480px) {
+    .navbar {
+        height: 100px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-item img {
+        width: 55px;
+        height: 40px;
+    }
+
+    .logo img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .mute-btn {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .mute-icon {
+        width: 70px;
+        height: 70px;
+    }
+}

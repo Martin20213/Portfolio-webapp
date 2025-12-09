@@ -1,0 +1,505 @@
+/* alap layout */
+.about-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  text-align: center;
+  transition: color 0.45s ease;
+  padding: 28px;
+  color: #fefbff;
+
+
+  background-image: url('../hero.png');
+
+  margin: 0 auto;
+  padding: 0px;
+  min-height: 100vh;    
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: top center;
+  
+}
+
+/* header */
+.about-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto 18px;
+  width: 100%;
+}
+
+.about-header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.6px;
+}
+
+
+
+/* main area */
+.about-main {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+
+  
+}
+
+
+.arrow-wrap {
+  position: absolute;
+  top: 50%;
+  right: 16px; /* Art panelnél jobbra */
+  left: auto;   /* Dev panelnél balra állítható JS-ben vagy CSS-ben */
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+
+.arrow {
+  font-size: 24px;
+  color: #fff;
+  user-select: none;
+}
+
+.arrow-wrap:hover{
+
+  font-size: 30px;
+
+}
+
+.explore-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: none;
+  background: rgba(226, 204, 255, 0.89); /* áttetsző lila */
+  color: #460066;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  z-index: 5;
+  backdrop-filter: blur(4px); /* üveges hatás */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+
+.explore-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  background:rgb(226, 204, 255); ;
+}
+.explore-btn::before,
+.explore-btn::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: inherit; /* vagy külön szín */
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+}
+
+/* bal felső */
+.explore-btn::before {
+  top: -6px;
+  left: -6px;
+}
+
+/* jobb alsó */
+.explore-btn::after {
+  bottom: -6px;
+  right: -6px;
+}
+
+.explore-btn-art{
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: none;
+  background: rgba(246, 239, 255, 0.822); /* áttetsző lila */
+  color: rgba(61, 0, 141, 0.911);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  z-index: 5;
+  backdrop-filter: blur(4px); /* üveges hatás */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.explore-btn-art:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  background: rgb(246, 239, 255); /* áttetsző lila */
+}
+
+
+
+
+
+.explore-btn-art::before,
+.explore-btn-art::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: inherit; /* vagy külön szín */
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+}
+
+/* bal felső */
+.explore-btn-art::before {
+  top: -6px;
+  left: -6px;
+}
+
+/* jobb alsó */
+.explore-btn-art::after {
+  bottom: -6px;
+  right: -6px;
+}
+
+
+/* hover hatás: kifelé csúsztatjuk */
+.explore-btn-art:hover::before {
+  transform: rotate(45deg) translate(-4px, -4px);
+}
+
+.explore-btn-art:hover::after {
+  transform: rotate(45deg) translate(4px, 4px);
+}
+
+/* hover hatás: kifelé csúsztatjuk */
+.explore-btn:hover::before {
+  transform: rotate(45deg) translate(-4px, -4px);
+}
+
+.explore-btn:hover::after {
+  transform: rotate(45deg) translate(4px, 4px);
+}
+/* panel */
+.panel {
+  position: relative; /* fontos a középre helyezett gombhoz */
+  width: 100%;
+  max-width: 1000px;
+  border-radius: 12px;
+  padding: 28px;
+  box-sizing: border-box;
+  box-shadow: 0 6px 30px rgba(2,6,23,0.06);
+  overflow: hidden;
+
+}
+
+.art-panel {
+  background: linear-gradient(180deg,rgba(61, 0, 141, 0.911), rgba(190, 136, 231, 0.884) );
+  color: rgb(250, 246, 255);
+  border-color: #ffd8ff;
+  border-width: 1px;
+  border-style: ridge;
+
+  position: relative;
+ --curve: 20px;
+clip-path: polygon(
+  /* FELSŐ ÍV 3 ponttal */
+  0% 0%,
+  50% 2%,    /* felső közép befelé húzva */
+  100% 0%,
+
+  /* JOBB OLDALI ÍV */
+  98% 50%,   /* jobb oldal közepe befelé */
+
+  /* ALSÓ ÍV (tőled) */
+  100% 100%,
+  50% 98%,   /* alsó közép befelé */
+  0% 100%,
+
+  /* BAL OLDALI ÍV (tőled) */
+  2% 50%     /* bal oldal közepe befelé */
+);
+
+transition: clip-path 0.6s ease;
+
+  
+}
+
+
+
+.dev-panel {
+  background: linear-gradient(180deg,rgb(23, 9, 31), rgba(9, 1, 15, 0.85) );
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  color: rgb(248, 227, 255);
+  border-color: #ffd8ff;
+  border-width: 1px;
+  border-style: ridge;
+
+  position: relative;
+ --curve: 20px;
+clip-path: polygon(
+  /* FELSŐ ÍV 3 ponttal */
+  0% 0%,
+  50% 2%,    /* felső közép befelé húzva */
+  100% 0%,
+
+  /* JOBB OLDALI ÍV */
+  98% 50%,   /* jobb oldal közepe befelé */
+
+  /* ALSÓ ÍV (tőled) */
+  100% 100%,
+  50% 98%,   /* alsó közép befelé */
+  0% 100%,
+
+  /* BAL OLDALI ÍV (tőled) */
+  2% 50%     /* bal oldal közepe befelé */
+);
+
+transition: clip-path 0.6s ease;
+  
+}
+
+.panel-inner h1 {
+  margin-top: 20px;
+
+  padding-left: 30px;
+}
+.panel-inner p{
+    padding-left: 30px;
+      margin-right: 30px;
+}
+
+.lead {
+  padding-top: 50px;
+  margin: 12px 0 20px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.95;
+}
+
+/* sections layout */
+.art-sections,
+.dev-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  color: inherit;
+  min-height: 110px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+}
+
+.dev-panel .card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* switch (modern, középre pozicionált) */
+.switch-wrap {
+  position: absolute;      /* panelhez képest pozícionálunk */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* pontosan középre */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* a wrapper ne fogja meg a kattintást */
+  z-index: 10;
+}
+
+.switch-btn {
+  pointer-events: all;   /* hogy a gomb kattintható legyen */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+.switch-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.switch-btn .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.switch-btn[aria-pressed="true"] .dot {
+  transform: translateX(20px);
+  background: #ffdd59;
+}
+
+.switch-btn .label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* footer */
+.about-footer {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  color: inherit;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  .about-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+
+.circuit-timeline {
+  position: relative;
+  margin: 50px 0;
+  padding: 0 20px;
+}
+
+/* középső vertikális vonal */
+.circuit-timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #6a11cb, #2575fc);
+  border-radius: 2px;
+}
+
+/* lépcsők */
+.circuit-step {
+  position: relative;
+  width: 50%;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 50px;
+}
+
+.circuit-step.left {
+  left: 0;
+  justify-content: flex-end;
+  text-align: right;
+  padding-right: 40px;
+}
+
+.circuit-step.right {
+  left: 50%;
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: 40px;
+}
+
+/* tartalom stílus */
+.step-content {
+  background: rgba(255,255,255,0.05);
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+}
+
+.step-content h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.step-content p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.9;
+}
+@media (max-width: 720px) {
+
+  
+
+  /* panel kisebb és középre */
+  .panel {
+    width: 90%;          /* ne legyen teljes szélesség */
+    max-width: 380px;    /* kisebb mobilképernyőre */
+    margin: 0 auto;      /* középre igazítás */
+    padding: 20px 16px;  /* kompakt belső tér */
+  }
+
+  .dev-panel .panel-inner h1,
+  .dev-panel .panel-inner p {
+    max-width: calc(100% - 40px); /* hagyunk helyet az arrow számára */
+    padding-left: 10px;
+    margin-right: 12px;
+  }
+
+  /* Art panel – arrow jobbra, szöveg balra tolva */
+  .art-panel .panel-inner h1,
+  .art-panel .panel-inner p {
+    max-width: calc(100% - 40px); /* hagyunk helyet az arrow számára */
+    padding-right: 10px;
+    margin-left: 12px;
+  }
+
+
+  /* explore gomb – mindig középen, hover fix */
+  .explore-btn,
+  .explore-btn-art {
+    bottom: 40px;
+    right: 50%;
+    transform: translateX(50%);
+    padding: 12px 28px;
+  }
+
+  .explore-btn:hover,
+  .explore-btn-art:hover {
+    transform: translateX(50%) translateY(-2px);
+  }
+
+
+  /* ha a panel túl nagy lenne, alul hagyunk helyet a gombnak */
+  .panel {
+    padding-bottom: 120px;
+  }
+
+}

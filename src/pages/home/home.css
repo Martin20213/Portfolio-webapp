@@ -1,0 +1,362 @@
+.home {
+  font-family: 'Inter-thin', sans-serif;
+  color: #fff;
+  background-color: #000303;
+  background-image: url('../hero.png');
+
+  
+
+  min-height: 100vh;    
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: top center;
+
+}
+
+/* Betűtípus importálása */
+@font-face {
+  font-family: 'Wobble';
+  src: url('../../assets/fonts/Wobble.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Alkalmazás a teljes oldalra */
+body, .home {
+  font-family: 'Inter-thin', sans-serif;
+  color: #f0e6f5;
+}
+
+.button {
+  position: relative; /* kell a pseudo-elementhez */
+  display: inline-block;
+  margin-top: 10px;
+  padding-top: 110px;
+  padding-left: 200px;
+  font-size: 40px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: none;
+  color: #460066;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+
+  background-image: url("../xplore3.png");
+  background-repeat: no-repeat;
+  background-size: 200px 170px;
+  background-position: center;
+  z-index: 2; /* a gomb a glow fölött */
+
+  animation: wobble 5s infinite alternate;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  background: radial-gradient(circle, rgba(204,137,243,0.6), rgba(204,137,243,0));
+  border-radius: 15px;
+  filter: blur(30px);
+  z-index: 1; /* a glow a gomb mögött */
+  animation: glowMove 3s infinite alternate;
+  pointer-events: none; /* hogy ne akadályozza a kattintást */
+}
+
+h3{
+    color: #f9edff;
+}
+
+
+.leiras{
+  color: rgb(255, 255, 255);
+}
+
+@keyframes glowMove {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(5px, -5px) scale(1.05);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-5px, 5px) scale(1);
+    opacity: 0.3;
+  }
+}
+
+@keyframes wobble {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.button:hover {
+
+  background-image: url("../xplore2.png");   /* ← ide tedd a PNG-t */
+  background-repeat: no-repeat;
+  background-size: 200px 150px;                     /* ikon méret */
+  background-position: center;      
+
+
+}
+
+
+
+/* ===== HERO ===== */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  gap: 40px;
+}
+
+.hero-content {
+  max-width: 500px;
+  text-align: left;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.hero-content button {
+  padding: 12px 30px;
+  background-color: #f5f5f5;
+  color: #14131a;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.hero-image img {
+  width: 400px;
+  border-radius: 10px;
+}
+
+
+/* ===== STORY ===== */
+
+.story {
+  margin-top: 100px;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.story h2 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.story-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.story-event h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.story-event p {
+  font-size: 1rem;
+  color: #a992be;
+}
+
+
+/* ===== FEATURES ===== */
+.features {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+
+.feature-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.feature-card {
+background: linear-gradient(180deg,rgba(21, 0, 44, 0.911), rgba(22, 1, 37, 0.884) );
+  border-radius: 20px;
+  padding: 30px;
+  width: 250px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  color: rgb(248, 227, 255);
+  border-color: #000000;
+  border-width: 1px;
+  border-style: ridge;
+}
+
+
+.feature-card img {
+  width: 100px;
+  margin-bottom: 20px;
+}
+
+/* ===== CALL TO ACTION ===== */
+.cta {
+  background-color: #000000;
+  padding: 10px 10px;
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.cta-content button {
+  padding: 15px 40px;
+  background-color: #f5f5f5;
+  color: #14131a;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background-color: #000000;  /* sötét háttér a navbarhoz illesztve */
+    color: #f0e6f5;
+  text-align: center;
+  padding: 10px ;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: #f0e6f5;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: rgb(204, 137, 243);
+}
+
+.footer .social-links {
+
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer .copyright {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .footer {
+    padding: 15px 15px;
+  }
+  
+  .footer a {
+    margin: 0 5px;
+  }
+}
+
+
+
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column-reverse;
+  }
+
+  .hero-image img {
+    width: 90%;
+  }
+
+  .feature-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+/* ===== MOBIL RESZPONZÍV (csak telefonon) ===== */
+@media (max-width: 600px) {
+
+  /* HERO feljebb és középre igazítva */
+  .hero {
+    padding: 30px 15px;
+    margin-top: 10px;
+    flex-direction: column-reverse;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  /* XPLORE gomb középre */
+  .button {
+    display: block;
+    margin: 20px auto 0 auto;
+  }
+
+  /* EREDETI háttér eltüntetése */
+  .home {
+    background-image: none;
+  }
+
+  /* HERO kép köré dekor keret (a régi background-ból) */
+  .hero-image {
+    position: relative;
+    padding: 15px; /* keret vastagsága */
+    border-radius: 20px; 
+    background-image: url('../hero.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .hero-image img {
+    width: 100%;
+    border-radius: 15px; /* a kép lekerekítése, hogy illeszkedjen */
+  }
+}
+
+

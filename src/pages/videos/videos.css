@@ -1,0 +1,13 @@
+.videos-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* teljes képernyő magasság */
+}
+
+.videos-main {
+  flex: 1; /* kitölti a maradék helyet a CTA-ig */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
