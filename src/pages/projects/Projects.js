@@ -13,7 +13,7 @@ export default function Projects() {
   const initialWorld = location.state?.tab || "art";
   const [world, setWorld] = useState(initialWorld);
   const [lightbox, setLightbox] = useState(null);
-  const [mounted, setMounted] = useState(false);
+  const [ setMounted] = useState(false);
 
 
   
