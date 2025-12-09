@@ -3,7 +3,7 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-apiKey: "AIzaSyCqhNvH5K76t8ORSdjM91BSXizjNoRtrxU",
+apiKey:  process.env.REACT_APP_FIREBASE_API_KEY,
   authDomain: "portfolio-97408.firebaseapp.com",
   databaseURL: "https://portfolio-97408-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "portfolio-97408",
